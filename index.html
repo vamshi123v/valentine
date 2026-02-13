@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ashritha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0b0b10;
+  color: white;
+}
+
+/* ================= START OVERLAY (NEW) ================= */
+#startOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #180018, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+#startOverlay p {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  animation: pulse 2.5s infinite;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  background: url("ashi.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12%;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.1), rgba(0,0,0,0.65));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  animation: slideFade 2s ease forwards;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+}
+
+.hero-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  margin-top: 18px;
+}
+
+/* ================= CTA ================= */
+.below-cta {
+  padding: 50px 20px;
+  text-align: center;
+  display: none;
+}
+.below-cta.active { display: block; }
+
+.below-cta p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+/* ================= BUTTON ================= */
+.next-btn {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 16px 44px;
+  border-radius: 50px;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  animation: pulse 2.5s infinite;
+  transition: all 0.4s ease;
+}
+.next-btn span.arrow { animation: arrowMove 1.8s infinite; }
+
+.next-btn:hover {
+  background: rgba(255,120,160,0.25);
+  box-shadow: 0 0 25px rgba(255,120,160,0.6);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  min-height: 100vh;
+  padding: 120px 20px 60px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.section.active { display: flex; }
+
+.card {
+  max-width: 900px;
+  background: rgba(255,255,255,0.08);
+  padding: 60px;
+  border-radius: 30px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  text-align: center;
+  animation: fadeUp 1.3s ease forwards;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+}
+
+/* ================= CLOCK ================= */
+.clock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+.time-box {
+  background: rgba(255,255,255,0.12);
+  padding: 26px;
+  border-radius: 22px;
+}
+.time-box span {
+  font-size: 2.3rem;
+  font-family: 'Playfair Display', serif;
+  display: block;
+}
+
+/* ================= MEMORIES TEXT ================= */
+.memory-text p {
+  opacity: 0.9;
+  margin-bottom: 14px;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+/* ================= IMAGES ================= */
+.photos, .memory-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+.photos img, .memory-images img {
+  width: 100%;
+  height: 240px;              /* 👈 forces equal height */
+  object-fit: cover;          /* 👈 crops nicely without distortion */
+  border-radius: 22px;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.photos img:hover, .memory-images img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 50px rgba(255,120,160,0.4);
+}
+
+/* FIX MY HAPPINESS IMAGE SIZE */
+#pictures .slides img {
+  width: 260px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+/* ================= SLIDER ================= */
+.slider { overflow: hidden; }
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+.slides img {
+  width: 260px;
+  border-radius: 22px;
+  margin-right: 30px;   /* 👈 important */
+}
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.slide-btn.left { left: 0; }
+.slide-btn.right { right: 0; }
+
+/* ================= ANIMATIONS ================= */
+@keyframes slideFade {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 rgba(255,120,160,0.3); }
+  50% { box-shadow: 0 0 25px rgba(255,120,160,0.7); }
+  100% { box-shadow: 0 0 0 rgba(255,120,160,0.3); }
+}
+@keyframes arrowMove {
+  0%,100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+/* ===== ADD-ON: IMAGE FADE-IN (SAFE) ===== */
+.fade-img {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 22px;
+}
+#lightbox .close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START OVERLAY -->
+<div id="startOverlay">
+  <p>Tap to begin❤️</p>
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Happy Valentine’s Day</h1>
+    <h2>Ashritha ❤️</h2>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta-hero" class="below-cta active">
+  <p>Do you want to look at our story? 😌</p>
+  <button class="next-btn" onclick="startMusic(); reveal('story','cta-after-story')">
+    ❤️ <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- OUR STORY -->
+<section id="story" class="section">
+  <div class="card">
+    <h3>Our Story ⏳</h3>
+    <div class="clock">
+      <div class="time-box"><span id="years">0</span><small>Years</small></div>
+      <div class="time-box"><span id="months">0</span><small>Months</small></div>
+      <div class="time-box"><span id="days">0</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">0</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">0</span><small>Minutes</small></div>
+      <div class="time-box"><span id="seconds">0</span><small>Seconds</small></div>
+    </div>
+    <p style="margin-top:40px;opacity:0.85;">
+      Wondering what this countdown is? 😌<br><br>
+      It’s been this long since we’ve known each other.<br>
+      I hope these 10+ years become 100+ years of togetherness ❤️
+    </p>
+  </div>
+</section>
+
+<div id="cta-after-story" class="below-cta">
+  <p>It’s time to remember our memories… 🥹✨</p>
+  <button class="next-btn" onclick="reveal('memories','cta-after-memories')">
+    ❤️ <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- MEMORIES -->
+<section id="memories" class="section">
+  <div class="card">
+    <h3>Our Memories 📸</h3>
+    <div class="memory-text">
+	  <p>Manam first time kalisinappudu, nuv chesinana allari 👻, nuv chesina panulu anni gurthuchuskunte bale anipisthadhi🤣</p>
+
+      <p>Nenaithe eppudu ye function osthadha ani wait chese vadini ninnu chudadaniki.</p>
+
+      <p>Kalise konchem sepu kosam months, years wait chese vadini, Kalisina prathi sari, manam chuskodanike time saripoyedhi kadhu.
+         Nuv nannu chuse chupu 🥺, ippudu nen ekkuva miss ayedhi adhe..evaraina chustharemo ane tension lo inka ekkuva thrill undedhi.
+         Neku bayam. Naku thrill😄</p>
+
+      <p>Dorike konni personal moments ayina, nen siggu paduthu waste chesevadini.😅</p>
+
+      <p>Ala ala inni years ayipoyayi..</p>
+
+      <p>Enno sarlu kopam theppinchav, badha kaliginchav, alage prema chupinchav, santhoshanni icchav.😙</p>
+
+      <p>Enno vishyalu cheppalani, gurthu cheskovali ani undhi. Kani ee space saripodhu.</p>
+    
+      <p>Unnavi konni personal memories ayina, nannu vidichi eppudu povu ♥️</p>
+
+      <p>Inka manchi memories create cheddham thappakunda</p>
+
+      <p>Nenu introvert ni silent ga unta, but ne extrovert nature tho definite ga ye moment ayina you will turn it into a good memory.</p>
+
+      <p>I hope we are going to have great memories from now on 💕</p>
+
+      <p>Dont ignore the pictures below🤪</p>
+    </div>
+    <div class="memory-images">
+      <img src="memory1.jpg">
+      <img src="memory2.jpg">
+	  <img src="memory3.jpg">
+    </div>
+  </div>
+</section>
+
+<div id="cta-after-memories" class="below-cta">
+  <p>Do you know what what i will do when i get stressed 😉</p>
+  <button class="next-btn" onclick="reveal('pictures','cta-after-pictures')">
+    ❤️ <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- PICTURES -->
+<section id="pictures" class="section">
+  <div class="card">
+    <h3>Your Pictures – My Happiness 😊</h3>
+    <p>
+      Your pictures are my source of happiness.<br>
+      Whenever I see them, I smile like an idiot.<br><br>
+      Just seeing your face makes my day better.<br>
+      Especially your eyes — my favorite picture ever.
+    </p>
+    <div class="slider">
+      <button class="slide-btn left" onclick="slide(-1)">❮</button>
+      <div class="slides">
+        <img src="picture1.jpg">
+        <img src="picture2.jpg">
+        <img src="picture3.jpg">
+		<img src="picture4.jpg">
+		<img src="picture5.jpg">
+		<img src="picture6.jpg">
+		<img src="picture7.jpg">
+		<img src="picture8.jpg">
+		<img src="picture9.jpg">
+      </div>
+      <button class="slide-btn right" onclick="slide(1)">❯</button>
+    </div>
+  </div>
+</section>
+
+<div id="cta-after-pictures" class="below-cta">
+  <p>You still want more? 😏❤️</p>
+  <button class="next-btn" onclick="reveal('feelings','cta-after-feelings')">
+    ❤️ <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- FEELINGS -->
+<section id="feelings" class="section">
+  <div class="card">
+    <h3>My Feelings – Never End ♾️</h3>
+	
+<p>Inkem cheppali 🤔</p>
+
+<p>Inka Chala cheppali</p>
+
+<p>Ivi eppati nundo cheppali anukuntunna. I feel this is the right moment</p>
+
+<p>Nuv lekapoyi unte, nijanga nen ippudu Ela unde vadino Thelidhu..oohinchukovalani kuda ledhu.</p>
+
+<p>Ee prapancham lo manishi laga mathram undakapoyevadini</p>
+
+<p>Prema lekunda, dhaari lekunda, gamyam lekunda, picchi vadi la unde vadini kavachu</p>
+
+<p>Nen anni perfect ga chepthano ledho Thelidhu. But nuv Naku entha matter avthavo cheppadam chala kastam</p>
+
+<p>Nuv ela ante Oka chinna lake lo, lotus puvvu lantidhanivi</p>
+
+<p>Aa lake ki andham, prashanthatha, cheppalante aa lake ki antha pranam thesthadhi.</p>
+
+<p>Nuv Naku alane..just nuv undadam vallana Naku life ochindhi.</p>
+
+<p>Konchem prema chupisthe ne, you bring so much joy to me..inka nuv full ga prem a chupisthe, nen undalenu</p>
+
+<p>Nen em promises cheyali anukovatledhu. But Nenem cheppali anukuntunna ante</p>
+
+<p>Nen em perfect man ni kadhu, nalo lopalu undochu..but I will try my best to make you happy with whatever I have. Just chance ivvu anthe. I will not disappoint.</p>
+
+<p>Chalu le iga..chepthu pothe, ee Janma saripodhu😛</p>
+  </div>
+</section>
+
+<!-- CTA AFTER FEELINGS -->
+<div id="cta-after-feelings" class="below-cta">
+  <p style="font-size:1.15rem;opacity:0.9;">
+    I can’t end this without thanking you… 😌❤️
+  </p>
+  <button class="next-btn" onclick="reveal('thankyou','cta-after-thankyou')">
+    ❤️ <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- THANK YOU -->
+<section id="thankyou" class="section">
+  <div class="card">
+    <h3>Thank You 🤍</h3>
+
+    <p style="font-size:1.15rem; line-height:1.9; opacity:0.92;">
+      Thank you for being patient with me.<br>
+      Thank you for choosing me, even on days I wasn’t easy on you.<br><br>
+
+      Thank you for every smile, every calm word,<br>
+      and every moment you stayed.<br><br>
+
+      This journey means more to me than words can ever explain.
+    </p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="section">
+  <div class="card">
+    <h3>Yours lovingly,</h3>
+    <h2 style="margin-top:10px;">Vamshi ❤️</h2>
+  </div>
+</section>
+
+<script>
+let musicStarted = false;
+
+function startMusic() {
+  if (!musicStarted) {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.6;
+    music.play();
+    musicStarted = true;
+    document.getElementById("startOverlay").style.display = "none";
+  }
+}
+
+document.getElementById("startOverlay").onclick = startMusic;
+
+function reveal(sectionId, nextCtaId) {
+  document.getElementById(sectionId).classList.add("active");
+  document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+  if (nextCtaId) {
+    setTimeout(() => document.getElementById(nextCtaId).classList.add("active"), 900);
+  }
+}
+
+const startDate = new Date("2013-05-30T00:00:00");
+function updateClock() {
+  const now = new Date();
+  let diff = now - startDate;
+  document.getElementById("years").innerText = Math.floor(diff/31536000000);
+  document.getElementById("months").innerText = Math.floor(diff/2592000000)%12;
+  document.getElementById("days").innerText = Math.floor(diff/86400000)%30;
+  document.getElementById("hours").innerText = Math.floor(diff/3600000)%24;
+  document.getElementById("minutes").innerText = Math.floor(diff/60000)%60;
+  document.getElementById("seconds").innerText = Math.floor(diff/1000)%60;
+}
+setInterval(updateClock,1000); updateClock();
+
+/* ===== ADD-ON: SAFE IMAGE ENHANCEMENTS ===== */
+function enhanceImages(containerSelector) {
+  const imgs = document.querySelectorAll(containerSelector + " img");
+
+  imgs.forEach((img, index) => {
+    img.classList.add("fade-img");
+
+    setTimeout(() => img.classList.add("show"), index * 300);
+
+    img.style.cursor = "pointer";
+    img.onclick = () => openLightbox(img.src);
+  });
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+/* Hook safely into reveal */
+const _reveal = reveal;
+reveal = function(id, next) {
+  _reveal(id, next);
+
+  if (id === "memories") {
+    setTimeout(() => enhanceImages(".memory-images"), 300);
+  }
+
+  if (id === "pictures") {
+    setTimeout(() => enhanceImages(".slides"), 300);
+  }
+
+  // 👇 AUTO-REVEAL "Yours lovingly" along with Thank You
+  if (id === "thankyou") {
+    setTimeout(() => {
+      document.getElementById("final").classList.add("active");
+      document.getElementById("final")
+        .scrollIntoView({ behavior: "smooth" });
+    }, 1200); // soft pause for emotional flow
+  }
+};
+
+/* ===== FIXED SLIDER LOGIC ===== */
+let slideIndex = 0;
+
+function updateSliderButtons() {
+  const total = document.querySelectorAll("#pictures .slides img").length;
+  const visible = 3;
+
+  document.querySelector(".slide-btn.left").style.display =
+    slideIndex === 0 ? "none" : "block";
+
+  document.querySelector(".slide-btn.right").style.display =
+    slideIndex >= total - visible ? "none" : "block";
+}
+
+function slide(dir) {
+  const slides = document.querySelector("#pictures .slides");
+  const images = slides.querySelectorAll("img");
+  const visible = 3;
+
+  if (!images.length) return;
+
+  const imgStyle = getComputedStyle(images[0]);
+  const imageWidth =
+    images[0].offsetWidth + parseInt(imgStyle.marginRight);
+
+  slideIndex = Math.max(
+    0,
+    Math.min(slideIndex + dir, images.length - visible)
+  );
+
+  slides.style.transform = `translateX(-${slideIndex * imageWidth}px)`;
+
+  updateSliderButtons();
+}
+
+/* init */
+updateSliderButtons();
+
+/* ===== LIGHTBOX FIX ===== */
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* attach click to images safely */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".memory-images img, .slides img").forEach(img => {
+    img.addEventListener("click", () => openLightbox(img.src));
+  });
+});
+</script>
+<div id="lightbox">
+  <span class="close" onclick="closeLightbox()">✕</span>
+  <img id="lightboxImg">
+</div>
+</body>
+</html>
